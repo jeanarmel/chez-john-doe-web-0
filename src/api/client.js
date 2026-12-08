@@ -8,25 +8,32 @@ export const API = "/api";
 // Une erreur HTTP (404, 400, 500…) : on garde le statut et les détails envoyés par le serveur.
 // (Fournie : c'est celle du sous-module 2.)
 export class ErreurHttp extends Error {
-  constructor(statut, message, details = []) {
-    super(message);
-    this.name = "ErreurHttp";
-    this.statut = statut;
-    this.details = details;
-  }
+    constructor(statut, message, details = []) {
+        super(message);
+        this.name = "ErreurHttp";
+        this.statut = statut;
+        this.details = details;
+    }
 }
 
 // ---------------------------------------------------------------------------
 // US-03 : obtenirJSON(url, options)
-//   - appelle fetch(url, options) ;
-//   - si la réponse n'est pas « ok », lève une ErreurHttp
-//     (statut = reponse.status, message = corps.erreur, details = corps.details) ;
-//   - sinon renvoie le JSON de la réponse.
 //   Rappel (séance 3) : fetch ne lève PAS d'erreur sur un 404 ou un 500 !
-//
-// export async function obtenirJSON(url, options = {}) {
-//   …
-// }
+export async function obtenirJSON(url, options = {}) {
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+        const corps = await response.json().catch(() => null);
+
+        throw new ErreurHttp(
+            response.status,
+            corps?.erreur ?? `Erreur HTTP ${response.status}`,
+            corps?.details,
+        );
+    }
+
+    return response.json();
+}
 
 // ---------------------------------------------------------------------------
 // US-14 : envoyerJSON(url, donnees, options)
