@@ -10,13 +10,13 @@ import { API, obtenirJSON } from "./api/client.js";
 // import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
 // import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
-// import * as uiCarte from "./ui/carte.js";
+import * as uiCarte from "./ui/carte.js";
 // import * as uiPanier from "./ui/panier.js";
 
 // ---------------------------------------------------------------------------
 // L'état de l'application
 // ---------------------------------------------------------------------------
-// let plats = [];              // la carte complète, telle que reçue du serveur
+let plats = [];              // la carte complète, telle que reçue du serveur
 // let stocks = new Map();      // id → quantité (US-08)
 // const panier = creerPanier(); // US-11 ; US-13 : creerPanier(chargerPanier())
 
@@ -35,6 +35,11 @@ import { API, obtenirJSON } from "./api/client.js";
 //     …
 //   }
 // }
+
+async function chargerCarte() {
+    plats = await obtenirJSON(`${API}/plats`);
+    uiCarte.afficherPlats(plats);
+}
 
 // ---------------------------------------------------------------------------
 // US-06 et US-07 : réafficher selon le filtre et le tri choisis
@@ -89,5 +94,4 @@ import { API, obtenirJSON } from "./api/client.js";
 // chargerCarte();
 // rafraichirPanier();
 
-// US-03: Verification provisoire du proxy
-obtenirJSON(`${API}/plats`).then((plats) => console.log([plats]));
+chargerCarte();

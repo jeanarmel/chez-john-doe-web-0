@@ -1,5 +1,7 @@
 // L'affichage de la carte : ce fichier construit le HTML des plats.
 
+import { formaterPrix } from '../metier/carte';
+
 // Les éléments de la page (voir index.html). (Fournis.)
 export const liste = document.querySelector("#liste-plats");
 export const zoneEtat = document.querySelector("#etat-carte");
@@ -29,6 +31,26 @@ export const selectTri = document.querySelector("#tri");
 //     sinon              → texte « 12 disponibles »
 //
 // export function afficherPlats(plats, stocks = new Map()) { … }
+
+export function afficherPlats(plats) {
+    liste.innerHTML = '';
+
+    for (const plat of plats) {
+        const { id, nom, categorie, prix } = plat
+        const li = document.createElement('li');
+
+        li.className = 'plat';
+        li.innerHTML = `
+            <li class="plat">
+                <h3 class="plat__nom">${nom}</h3>
+                <span class="plat__categorie">${categorie}</span>
+                <span class="plat__prix">${formaterPrix(prix)}</span>
+                <button data-id="${id}">Ajouter</button>
+            </li>
+        `
+        liste.append(li);
+    }
+}
 
 // ---------------------------------------------------------------------------
 // US-05 : afficherChargement() / afficherErreur(message, reessayer) / effacerEtat()
