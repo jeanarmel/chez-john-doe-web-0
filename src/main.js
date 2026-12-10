@@ -6,7 +6,7 @@ import "./style.css";
 
 // Décommentez les imports au fur et à mesure des user stories :
 import { API, obtenirJSON } from "./api/client.js";
-import { listerCategories, filtrerParCategorie } from "./metier/carte.js";
+import { listerCategories, filtrerParCategorie, trierPlats } from "./metier/carte.js";
 // import { creerPanier } from "./metier/panier.js";
 // import { sauvegarderPanier, chargerPanier } from "./metier/stockage.js";
 import * as uiCarte from "./ui/carte.js";
@@ -63,12 +63,13 @@ function activerOutils(actifs) {
 // ---------------------------------------------------------------------------
 function rafraichirCarte() {
     const categorie = uiCarte.selectCategorie.value;
-    const platsAffiches = filtrerParCategorie(plats, categorie)
+    const critere = uiCarte.selectTri.value;
+    const platsAffiches = trierPlats(filtrerParCategorie(plats, categorie), critere);
     uiCarte.afficherPlats(platsAffiches);
 }
 
 uiCarte.selectCategorie.addEventListener("change", rafraichirCarte);
-// uiCarte.selectTri.addEventListener("change", rafraichirCarte);
+uiCarte.selectTri.addEventListener("change", rafraichirCarte);
 
 // ---------------------------------------------------------------------------
 // US-08 : charger les stocks de tous les plats en même temps

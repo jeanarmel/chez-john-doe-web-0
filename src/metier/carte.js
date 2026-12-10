@@ -32,4 +32,16 @@ export function filtrerParCategorie(plats, categorie) {
 //   Renvoie un NOUVEAU tableau : copiez avant de trier ([...plats] ou toSorted).
 //   Pour les noms : a.nom.localeCompare(b.nom).
 //
-// export function trierPlats(plats, critere) { … }
+
+const COMPARATEURS = {
+    'prix-croissant': (a, b) => a.prix - b.prix,
+    'prix-decroissant': (a, b) => b.prix - a.prix,
+    nom: (a, b) => a.nom.localeCompare(b.nom),
+}
+
+export function trierPlats(plats, critere) {
+    const comparer = COMPARATEURS[critere];
+    const copiePlats = [...plats];
+
+    return comparer ? copiePlats.sort(comparer) : copiePlats;
+}
