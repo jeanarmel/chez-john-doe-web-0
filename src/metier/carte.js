@@ -4,7 +4,7 @@
 
 // Formate un prix : 3500 → "3 500 FCFA". (Fournie.)
 export function formaterPrix(prix) {
-  return `${prix.toLocaleString("fr-FR")} FCFA`;
+    return `${prix.toLocaleString("fr-FR")} FCFA`;
 }
 
 // ---------------------------------------------------------------------------
@@ -12,13 +12,19 @@ export function formaterPrix(prix) {
 //   Renvoie le tableau des catégories, sans doublon : ["plat", "entree", "boisson", "dessert"].
 //   Utilisez un Set.
 //
-// export function listerCategories(plats) { … }
+export function listerCategories(plats) {
+    return [... new Set(plats.map((plat) => plat.categorie))];
+}
 
 // US-06 : filtrerParCategorie(plats, categorie)
 //   Renvoie tous les plats si categorie vaut "toutes", sinon seulement ceux de cette catégorie.
 //   Utilisez filter.
 //
-// export function filtrerParCategorie(plats, categorie) { … }
+export function filtrerParCategorie(plats, categorie) {
+    if (categorie === 'toutes') return plats;
+
+    return plats.filter((plat) => plat.categorie === categorie);
+}
 
 // ---------------------------------------------------------------------------
 // US-07 : trierPlats(plats, critere)
