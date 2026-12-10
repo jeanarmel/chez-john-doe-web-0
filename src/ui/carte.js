@@ -32,24 +32,35 @@ export const selectTri = document.querySelector("#tri");
 //
 // export function afficherPlats(plats, stocks = new Map()) { … }
 
-export function afficherPlats(plats) {
+export function afficherPlats(plats, stocks = new Map()) {
     liste.innerHTML = '';
 
     for (const plat of plats) {
-        const { id, nom, categorie, prix } = plat
+        const { id, nom, categorie, prix } = plat;
+        const quantite = stocks.get(id);
+        const epuise = quantite === 0;
+
         const li = document.createElement('li');
 
-        li.className = 'plat';
+        li.className = epuise ? "plat plat--epuise" : "plat";
         li.innerHTML = `
             <li class="plat">
                 <h3 class="plat__nom">${nom}</h3>
                 <span class="plat__categorie">${categorie}</span>
                 <span class="plat__prix">${formaterPrix(prix)}</span>
-                <button data-id="${id}">Ajouter</button>
+                <span class="plat__stock">${texteStock(quantite)}</span>
+                <button data-id="${id}" ${epuise ? "disabled" : ""}>Ajouter</button>
             </li>
         `
         liste.append(li);
     }
+}
+
+function texteStock(quantite) {
+    if (quantite === undefined) return "Stock inconnu";
+    if (quantite === 0) return "Épuisé";
+
+    return `${quantite} disponible(s)`;
 }
 
 // ---------------------------------------------------------------------------
