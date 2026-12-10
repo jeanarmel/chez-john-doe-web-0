@@ -37,8 +37,25 @@ let plats = [];              // la carte complète, telle que reçue du serveur
 // }
 
 async function chargerCarte() {
-    plats = await obtenirJSON(`${API}/plats`);
-    uiCarte.afficherPlats(plats);
+    uiCarte.afficherChargement();
+
+    activerOutils(false);
+
+    try {
+        plats = await obtenirJSON(`${API}/plats`);
+        uiCarte.effacerEtat()
+        uiCarte.afficherPlats(plats);
+    } catch (erreur) {
+        uiCarte.afficherErreur(`Impossible de charger la carte (${erreur.message}).`, chargerCarte);
+    } finally {
+        activerOutils(true);
+    }
+}
+
+function activerOutils(actifs) {
+    uiCarte.champRecherche.disabled = !actifs;
+    uiCarte.selectCategorie.disabled = !actifs;
+    uiCarte.selectTri.disabled = !actifs;
 }
 
 // ---------------------------------------------------------------------------
